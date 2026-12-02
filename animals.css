@@ -1,0 +1,12 @@
+#animal-world{position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden}
+.animal-sprite{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:auto;cursor:pointer;user-select:none;will-change:transform}
+.animal-sprite img{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.animal-sprite.mirror img{transform:scaleX(-1)}
+.animal-house{position:absolute;left:10px;bottom:6px;width:76px;height:66px;pointer-events:none}
+.animal-house svg,.animal-branch svg{display:block;width:100%;height:100%;image-rendering:pixelated}
+.animal-branch{position:absolute;width:112px;height:36px;pointer-events:none}
+.animal-branch.one{top:20%;left:1%}.animal-branch.two{top:34%;right:1%}
+#animal-toggle{position:fixed;right:16px;bottom:16px;z-index:1002;background:var(--soft,#f2f2f2);color:var(--ink,#222);border:1px solid var(--line,#bbb);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:20px;box-shadow:0 3px 12px #0002}
+#animal-toggle:hover{transform:scale(1.06)}
+@media(max-width:600px){.animal-sprite{width:48px;height:48px}.animal-house{width:60px;height:52px}.animal-branch{width:76px;height:26px}}
+@media(prefers-reduced-motion:reduce){.animal-sprite{transition:none}}

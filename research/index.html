@@ -164,6 +164,8 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.78rem;display:flex;just
       <a class="nav-btn" href="../projects/">Projects</a>
       <a class="nav-btn" href="../teaching/">Teaching</a>
       <a class="nav-btn" href="../coursework/">Coursework</a>
+        <a class="nav-btn" href="../blog/">Blog</a>
+        <a class="nav-btn" href="../adopt/">Adopt an Animal</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span id="toggle-icon">☀️</span><span id="toggle-text">Light Mode</span></button>
     </div>
   </nav>
@@ -184,7 +186,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.78rem;display:flex;just
   
   
 <script>
-if (localStorage.getItem('theme') === 'light') {
+if (localStorage.getItem('theme') !== 'dark') {
   document.documentElement.setAttribute('data-theme', 'light');
 }
 const toggleBtn = document.getElementById('theme-toggle');

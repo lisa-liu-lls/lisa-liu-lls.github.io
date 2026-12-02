@@ -1,4 +1,4 @@
-  if (localStorage.getItem('theme') === 'light') {
+  if (localStorage.getItem('theme') !== 'dark') {
     document.documentElement.setAttribute('data-theme', 'light');
   }
   const toggleBtn = document.getElementById('theme-toggle');
