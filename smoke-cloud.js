@@ -3,12 +3,13 @@
     const canvas = document.getElementById("smoke-canvas");
     const ctx = canvas.getContext("2d");
     const words = [
-        {t:"Schubert", x:0,    y:-57, s:33, r:0},
-        {t:"Swimming",      x:-70,  y:-8,  s:30, r:-0.1},
-        {t:"Piano",         x:107,  y:-11, s:21, r:0.13},
+        {t:"Schubert",      x:-15,  y:-45, s:33, r:0},
+        {t:"Swimming",      x:-70,  y:3,  s:30, r:-0.1},
+        {t:"Piano",         x:107,  y:-11, s:30, r:0.13},
         {t:"DOGS!",         x:-13,  y:45,  s:28, r:-0.05},
-        {t:"French",        x:-154, y:37,  s:18, r:-Math.PI/2},
-        {t:"E-sports",      x:100,  y:47,  s:18, r:-0.12}
+        {t:"Astronomy",      x:90,  y:-67,  s:18, r:0.2},
+        {t:"Animals",      x:100,  y:47,  s:18, r:-0.12},
+        {t:"French",        x:-154, y:37,  s:18, r:-Math.PI/2}
     ];
     let W = 500;
     let H = 220;

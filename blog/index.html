@@ -1,29 +1,47 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog | Lisa Liu</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Lisa Liu’s personal blog, a collection of journeys, reflections, and things learned along the way.">
+  <title>Little Universe — Lisa Liu</title>
   <link rel="stylesheet" href="style.css">
-  <script>
-    const savedTheme = localStorage.getItem("theme");
-    document.documentElement.setAttribute(
-      "data-theme",
-      savedTheme === "dark" ? "dark" : "light"
-    );
-  </script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="blog-page">
-    <h1>Blog.</h1>
-    <p>Thoughts, stories, and everything in between.</p>
-
-    <section class="blog-posts">
-      <article>
-        <small>Coming soon⛏️</small>
-      </article>
+  <header class="site-header shell">
+    <a href="../" class="home"><span aria-hidden="true">←</span> Back to Home</a>
+    <a class="journal-link" href="#journal">Scroll Down to Journal <span aria-hidden="true">↓</span></a>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-label="Saturn and its moons">
+      <p class="intro">i hope that i'm Saturn, surrounded by the little moments that make up my life.</p>
+      <div class="scene" id="scene">
+        <div class="sky"></div>
+        <div class="moon-layer" id="back-moons"></div>
+        <div class="planet-mask"></div>
+        <div class="moon-layer" id="front-moons"></div>
+        <div class="ring-mask"></div>
+      </div>
+      <button id="motion" class="motion" type="button" aria-label="Pause orbits">❚❚ <span>Pause orbits</span></button>
+    </section>
+    <section class="journal" id="journal" aria-labelledby="journal-title">
+      <div class="journal-heading"><h2 id="journal-title">In orbit</h2><p>Choose a moon to read my blogs</p></div>
+      <ul class="topics">
+        <li><button type="button" data-topic="travel"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
+        <li><button type="button" data-topic="thoughts"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
+        <li><button type="button" data-topic="research"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
+        <li><button type="button" data-topic="beyond"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
+      </ul>
     </section>
   </main>
+  <dialog id="entry-dialog" aria-labelledby="entry-title">
+    <form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form>
+    <p class="eyebrow" id="entry-kicker"></p>
+    <h2 id="entry-title"></h2>
+    <p id="entry-body"></p>
+    <div id="entry-posts"></div>
+  </dialog>
 </body>
 </html>
