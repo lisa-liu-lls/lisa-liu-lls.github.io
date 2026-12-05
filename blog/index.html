@@ -9,14 +9,15 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <header class="site-header shell">
     <a href="../" class="home"><span aria-hidden="true">←</span> Back to Home</a>
-    <a class="journal-link" href="#journal">Scroll Down to Journal <span aria-hidden="true">↓</span></a>
   </header>
+
   <main class="shell">
     <section class="hero" aria-label="Saturn and its moons">
-      <p class="intro">i hope that i'm Saturn, surrounded by the little moments that make up my life.</p>
+      <p class="intro">i hope that i'm Saturn, keeping moments that make up my life in orbit.</p>
       <div class="scene" id="scene">
         <div class="sky"></div>
         <div class="moon-layer" id="back-moons"></div>
@@ -24,24 +25,46 @@
         <div class="moon-layer" id="front-moons"></div>
         <div class="ring-mask"></div>
       </div>
-      <button id="motion" class="motion" type="button" aria-label="Pause orbits">❚❚ <span>Pause orbits</span></button>
+      <button id="motion" class="motion" type="button" aria-label="pause orbits">❚❚ <span>pause orbits</span></button>
     </section>
+
     <section class="journal" id="journal" aria-labelledby="journal-title">
-      <div class="journal-heading"><h2 id="journal-title">In orbit</h2><p>Choose a moon to read my blogs</p></div>
-      <ul class="topics">
-        <li><button type="button" data-topic="travel"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
-        <li><button type="button" data-topic="thoughts"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
-        <li><button type="button" data-topic="research"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
-        <li><button type="button" data-topic="beyond"><span class="orb" aria-hidden="true"></span><strong>placeholder</strong><span class="arrow" aria-hidden="true">→</span></button></li>
-      </ul>
+      <div class="journal-heading"><h2 id="journal-title">In orbit</h2><p>Choose a moon to read a post</p></div>
+      <ul class="topics"></ul>
     </section>
   </main>
+  
   <dialog id="entry-dialog" aria-labelledby="entry-title">
     <form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form>
-    <p class="eyebrow" id="entry-kicker"></p>
-    <h2 id="entry-title"></h2>
-    <p id="entry-body"></p>
-    <div id="entry-posts"></div>
+    <div id="entry-post"></div>
   </dialog>
+
+  <template class="blog-post">
+    <article>
+      <h2>blog1</h2>
+      <p>No post yet.</p>
+    </article>
+  </template>
+
+  <template class="blog-post">
+    <article>
+      <h2>blog2</h2>
+      <p>No post yet.</p>
+    </article>
+  </template>
+
+  <template class="blog-post">
+    <article>
+      <h2>blog3</h2>
+      <p>No post yet.</p>
+    </article>
+  </template>
+
+  <template class="blog-post">
+    <article>
+      <h2>blog4</h2>
+      <p>No post yet.</p>
+    </article>
+  </template>
 </body>
 </html>

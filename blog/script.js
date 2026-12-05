@@ -1,28 +1,8 @@
-const topics = [
-  {
-    id: "travel", title: "Travel", subtitle: "A little journey",
-    description: "A place for the moments and places I want to remember.",
-    orbit: [0.413, 0.205], phase: 3.18, period: 26, size: 21,
-    posts: []
-  },
-  {
-    id: "thoughts", title: "Thoughts", subtitle: "An occasional reflection",
-    description: "A few thoughts, still finding their orbit.",
-    orbit: [0.32, 0.25], phase: 4.16, period: 33, size: 17,
-    posts: []
-  },
-  {
-    id: "research", title: "Research", subtitle: "Notes and discoveries",
-    description: "Things I learn, questions I keep asking, and discoveries along the way.",
-    orbit: [0.405, 0.22], phase: 0.17, period: 31, size: 24,
-    posts: []
-  },
-  {
-    id: "beyond", title: "Beyond Academics", subtitle: "Little things",
-    description: "The small things that make life feel full.",
-    orbit: [0.347, 0.26], phase: 1.16, period: 37, size: 19,
-    posts: []
-  }
+const orbits = [
+  { color: "blog1", orbit: [0.413, 0.205], phase: 3.18, period: 26, size: 21 },
+  { color: "blog2", orbit: [0.32, 0.25], phase: 4.16, period: 33, size: 17 },
+  { color: "blog3", orbit: [0.405, 0.22], phase: 0.17, period: 31, size: 24 },
+  { color: "blog4", orbit: [0.347, 0.26], phase: 1.16, period: 37, size: 19 }
 ];
 
 const scene = document.querySelector("#scene");
@@ -37,45 +17,42 @@ let previousTime;
 let frameId;
 let opener;
 
-function openTopic(topic, button) {
-  opener = button;
-  document.querySelector("#entry-kicker").textContent = topic.subtitle;
-  document.querySelector("#entry-title").textContent = topic.title;
-  document.querySelector("#entry-body").textContent = topic.description;
+const journal = document.querySelector(".topics");
+const entryPost = document.querySelector("#entry-post");
 
-  const posts = document.querySelector("#entry-posts");
-  posts.replaceChildren();
-  if (topic.posts.length === 0) {
-    const empty = document.createElement("p");
-    empty.textContent = "No posts yet.";
-    posts.append(empty);
-  }
-
-  for (const post of topic.posts) {
-    const heading = document.createElement("h3");
-    const article = document.createElement("p");
-    heading.textContent = post.title;
-    article.textContent = post.body;
-    posts.append(heading, article);
-  }
-
+function openPost(template, indexButton) {
+  opener = indexButton;
+  const post = template.content.cloneNode(true);
+  post.querySelector("h2").id = "entry-title";
+  entryPost.replaceChildren(post);
   dialog.showModal();
 }
 
-const moons = topics.map((topic) => {
-  const indexButton = document.querySelector(`.topics [data-topic="${topic.id}"]`);
-  indexButton.addEventListener("click", () => openTopic(topic, indexButton));
+const moons = Array.from(document.querySelectorAll("template.blog-post"), (template, index) => {
+  const title = template.content.querySelector("h2").textContent.trim();
+  const orbit = orbits[index % orbits.length];
+  const lap = Math.floor(index / orbits.length);
+
+  const item = document.createElement("li");
+  const indexButton = document.createElement("button");
+  indexButton.type = "button";
+  indexButton.dataset.topic = orbit.color;
+  indexButton.innerHTML = '<span class="orb" aria-hidden="true"></span><strong></strong><span class="arrow" aria-hidden="true">→</span>';
+  indexButton.querySelector("strong").textContent = title;
+  indexButton.addEventListener("click", () => openPost(template, indexButton));
+  item.append(indexButton);
+  journal.append(item);
 
   const button = document.createElement("button");
   button.type = "button";
   button.className = "moon";
-  button.dataset.topic = topic.id;
-  button.setAttribute("aria-label", topic.title);
+  button.dataset.topic = orbit.color;
+  button.setAttribute("aria-label", title);
   button.tabIndex = -1;
   button.innerHTML = '<span class="orb" aria-hidden="true"></span><span class="moon-label" aria-hidden="true"></span>';
-  button.lastElementChild.textContent = topic.title;
-  button.addEventListener("click", () => openTopic(topic, button));
-  return { topic, button, indexButton };
+  button.lastElementChild.textContent = title;
+  button.addEventListener("click", () => openPost(template, indexButton));
+  return { orbit, phase: orbit.phase + lap * 2.4, button };
 });
 
 const tilt = -0.32;
@@ -85,11 +62,11 @@ const imageRatio = 1672 / 941;
 
 function render() {
   const compact = scene.clientWidth < 560;
-  for (const { topic, button } of moons) {
-    const angle = topic.phase + elapsed / (topic.period * 1000) * Math.PI * 2;
+  for (const { orbit, phase, button } of moons) {
+    const angle = phase + elapsed / (orbit.period * 1000) * Math.PI * 2;
     const depth = Math.sin(angle);
-    const x = Math.cos(angle) * topic.orbit[0];
-    const y = depth * topic.orbit[1] / imageRatio;
+    const x = Math.cos(angle) * orbit.orbit[0];
+    const y = depth * orbit.orbit[1] / imageRatio;
     const px = 0.5023 + x * cosTilt - y * sinTilt;
     const py = 0.5265 + (x * sinTilt + y * cosTilt) * imageRatio;
     const isBehind = depth < 0;
@@ -97,7 +74,7 @@ function render() {
     if (button.parentElement !== layer) layer.append(button);
     button.style.left = `${px * 100}%`;
     button.style.top = `${py * 100}%`;
-    button.style.setProperty("--size", `${topic.size * (compact ? .8 : 1) * (.93 + depth * .14)}px`);
+    button.style.setProperty("--size", `${orbit.size * (compact ? .8 : 1) * (.93 + depth * .14)}px`);
     const diskDistance = Math.hypot((px - .5023) / .183, (py - .5265) / .2915);
     button.style.pointerEvents = isBehind && diskDistance < .97 ? "none" : "";
   }
@@ -115,7 +92,7 @@ function tick(now) {
 function setPaused(value) {
   paused = value;
   motion.firstChild.textContent = paused ? "▷ " : "❚❚ ";
-  motion.lastElementChild.textContent = paused ? "Play orbits" : "Pause orbits";
+  motion.lastElementChild.textContent = paused ? "play orbits" : "pause orbits";
   motion.setAttribute("aria-label", motion.lastElementChild.textContent);
   cancelAnimationFrame(frameId);
   previousTime = undefined;
@@ -132,8 +109,7 @@ dialog.addEventListener("click", (event) => {
       event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 dialog.addEventListener("close", () => {
-  const moon = moons.find(({ button }) => button === opener);
-  (moon?.indexButton ?? opener)?.focus();
+  opener?.focus();
 });
 
 render();

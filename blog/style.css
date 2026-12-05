@@ -30,7 +30,6 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .journal-link span { margin-inline: .35em 0; }
 .hero { position: relative; isolation: isolate; display: grid; justify-items: center; padding: clamp(24px, 3vw, 42px) 0 12px; }
 .intro { position: relative; z-index: 4; max-width: 32em; margin: 0; text-align: center; text-wrap: balance; font: clamp(18px, 2.05vw, 30px)/1.4 var(--serif); color: var(--paper); }
-.eyebrow { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .24em; }
 .scene { position: relative; width: min(100%, 1280px); aspect-ratio: 1672 / 941; margin-top: clamp(-28px, -2vw, -12px); }
 .sky, .planet-mask, .ring-mask, .moon-layer { position: absolute; inset: 0; pointer-events: none; }
 .sky, .planet-mask, .ring-mask { background: url("assets/saturn.webp") center / 100% 100% no-repeat; }
@@ -79,8 +78,9 @@ button { color: inherit; font: inherit; cursor: pointer; }
 dialog { position: relative; width: min(530px, calc(100% - 36px)); max-height: 85svh; padding: clamp(26px, 6vw, 48px); color: var(--paper); background: #151621; border: 1px solid #e8cfac4c; border-radius: 10px; }
 dialog::backdrop { background: #090a10c9; backdrop-filter: blur(7px); }
 dialog h2 { margin: 15px 0; font: 400 42px/1.05 var(--serif); }
-#entry-body, #entry-posts { color: var(--muted); line-height: 1.65; }
-#entry-posts p { margin-bottom: 0; }
+#entry-post { color: var(--muted); line-height: 1.65; }
+#entry-post p:last-child { margin-bottom: 0; }
+#entry-post a { color: var(--gold); text-underline-offset: .2em; }
 .close { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; background: transparent; border: 0; font-size: 24px; }
 @media (max-width: 760px) {
   .site-header { height: 61px; }
@@ -90,4 +90,3 @@ dialog h2 { margin: 15px 0; font: 400 42px/1.05 var(--serif); }
   .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journal-heading { flex-wrap: wrap; gap: 5px 12px; }
 }
-#entry-posts p { white-space: pre-wrap; }
