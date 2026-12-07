@@ -58,6 +58,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
     radial-gradient(circle at 31% 25%, #fff4dd, var(--tint) 32%, #363039 78%, #14131a);
   flex: none;
 }
+
 [data-topic="thoughts"] .orb { --tint: #bb9cae; }
 [data-topic="research"] .orb { --tint: #a4bccc; }
 [data-topic="beyond"] .orb { --tint: #cca179; }
@@ -82,6 +83,7 @@ dialog h2 { margin: 15px 0; font: 400 42px/1.05 var(--serif); }
 #entry-post p:last-child { margin-bottom: 0; }
 #entry-post a { color: var(--gold); text-underline-offset: .2em; }
 .close { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; background: transparent; border: 0; font-size: 24px; }
+
 @media (max-width: 760px) {
   .site-header { height: 61px; }
   .hero { padding-bottom: 40px; }
@@ -89,4 +91,8 @@ dialog h2 { margin: 15px 0; font: 400 42px/1.05 var(--serif); }
   .motion { bottom: 10px; }
   .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journal-heading { flex-wrap: wrap; gap: 5px 12px; }
+}
+.post-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

@@ -20,12 +20,24 @@ let opener;
 const journal = document.querySelector(".topics");
 const entryPost = document.querySelector("#entry-post");
 
-function openPost(template, indexButton) {
+async function openPost(template, indexButton) {
   opener = indexButton;
   const post = template.content.cloneNode(true);
   post.querySelector("h2").id = "entry-title";
+  const body = post.querySelector(".post-body[data-src]");
   entryPost.replaceChildren(post);
   dialog.showModal();
+
+  if (!body) return;
+
+  body.textContent = "Loading…";
+  try {
+    const response = await fetch(body.dataset.src);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    body.textContent = await response.text();
+  } catch {
+    body.textContent = "Could not load this post.";
+  }
 }
 
 const moons = Array.from(document.querySelectorAll("template.blog-post"), (template, index) => {
