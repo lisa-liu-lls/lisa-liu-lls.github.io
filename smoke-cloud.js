@@ -3,7 +3,7 @@
     const canvas = document.getElementById("smoke-canvas");
     const ctx = canvas.getContext("2d");
     const words = [
-        {t:"Classical Music",      x:-15,  y:-45, s:33, r:0},
+        {t:"Classical Music",      x:-55,  y:-45, s:33, r:0},
         {t:"Swimming",      x:-70,  y:3,  s:30, r:-0.1},
         {t:"Piano",         x:107,  y:-11, s:30, r:0.13},
         {t:"DOGS!",         x:-13,  y:45,  s:28, r:-0.05},
