@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adopt an Animal — Lisa Liu</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="adopt.css">
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <a class="brand" href="../index.html">Lisa Liu</a>
+    <div class="nav-right">
+      <a class="nav-btn" href="../index.html">About</a>
+      <a class="nav-btn" href="../research/">Research</a>
+      <a class="nav-btn" href="../projects/">Projects</a>
+      <a class="nav-btn" href="../teaching/">Teaching</a>
+      <a class="nav-btn" href="../coursework/">Coursework</a>
+      <a class="nav-btn" href="../blog/">Blog</a>
+      <a class="nav-btn" href="./" aria-current="page">Adopt an Animal</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span id="toggle-icon">☀️</span><span id="toggle-text">Light Mode</span></button>
+    </div>
+  </nav>
+  <main class="subpage adopt-page-content">
+    <h1>Adopt an Animal</h1>
+    <p class="page-lead">Meet the pixel pets that wander around my site. Open a card to see what each one can do.</p>
+    <div class="pet-grid">
+      <details class="pet-card">
+        <summary>
+          <div class="pet-stage"><img src="../assets/dog-sit.png" alt="" width="96" height="96"></div>
+          <span class="pet-name">D</span>
+          <span class="pet-type">Dog · Golden retriever</span>
+        </summary>
+        <div class="pet-details">
+          <h3>Actions</h3>
+          <div class="pet-actions" aria-label="D’s actions"><button type="button" data-sprite="dog-sit" aria-pressed="true">Sit</button><button type="button" data-sprite="dog-walk1" aria-pressed="false">Walk</button><button type="button" data-sprite="dog-jump" aria-pressed="false">Jump</button></div>
+          <h3>Inspiration</h3>
+          <p>My friends say I have golden retriever energy. I’m enthusiastic, and I try to bring a little warmth and sunshine to everyone I meet.</p>
+        </div>
+      </details>
+      <details class="pet-card">
+        <summary>
+          <div class="pet-stage"><img src="../assets/macaw-perch.png" alt="" width="96" height="96"></div>
+          <span class="pet-name">Blew</span>
+          <span class="pet-type">Parrot · Macaw</span>
+        </summary>
+        <div class="pet-details">
+          <h3>Actions</h3>
+          <div class="pet-actions" aria-label="Blew’s actions"><button type="button" data-sprite="macaw-perch" aria-pressed="true">Perch</button><button type="button" data-sprite="macaw-fly_up" aria-pressed="false">Take off</button><button type="button" data-sprite="macaw-fly_mid" aria-pressed="false">Fly</button></div>
+          <h3>Inspiration</h3>
+          <p>Blew represents freedom: the ability to go wherever your wings take you.</p>
+        </div>
+      </details>
+      <details class="pet-card">
+        <summary>
+          <div class="pet-stage"><img src="../assets/fox-sit.png" alt="" width="96" height="96"></div>
+          <span class="pet-name">Iceberg</span>
+          <span class="pet-type">Fox</span>
+        </summary>
+        <div class="pet-details">
+          <h3>Actions</h3>
+          <div class="pet-actions" aria-label="Iceberg’s actions"><button type="button" data-sprite="fox-sit" aria-pressed="true">Sit</button><button type="button" data-sprite="fox-walk1" aria-pressed="false">Walk</button><button type="button" data-sprite="fox-jump" aria-pressed="false">Jump</button></div>
+          <h3>Inspiration</h3>
+          <p>Foxes are clever and quick on their feet. In this little world, Iceberg calls the glacier home.</p>
+        </div>
+      </details>
+    </div>
+
+    <figure class="pet-meadow" aria-label="D and Blew roam the meadow while Iceberg explores the ice">
+      <div class="meadow-wrap" aria-hidden="true">
+        <div class="meadow-pet-area">
+          <div class="habitat-path dog-path"><img src="../assets/dog-walk1.png" alt="" width="64" height="64"></div>
+          <div class="habitat-path bird-path"><img src="../assets/macaw-fly_mid.png" alt="" width="64" height="64"></div>
+        </div>
+        <div class="ice-area">
+          <div class="habitat-path fox-path"><img src="../assets/fox-walk1.png" alt="" width="64" height="64"></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="pet-message">
+      <button id="open-pet-message" class="contact-btn" type="button">Add an Animal</button>
+    </div>
+    <dialog id="pet-message-dialog" aria-labelledby="pet-message-title">
+      <button id="close-pet-message" type="button" aria-label="Close message form">×</button>
+      <h2 id="pet-message-title">Add an Animal</h2>
+      <p>Tell me about your pet, including their breed, name, and anything else you’d like to share.</p>
+      <form id="pet-form" action="https://formsubmit.co/lisaliu22@berkeley.edu" method="POST">
+        <input type="hidden" name="_subject" value="A note about my pet">
+        <div class="pet-fields">
+          <label>Your name <span>(required)</span><input name="visitor" autocomplete="name" required maxlength="100"></label>
+          <label>Your email <span>(optional)</span><input name="email" type="email" autocomplete="email"></label>
+          <label>Pet breed or type<input name="breed" maxlength="100"></label>
+          <label>Pet name<input name="pet" maxlength="100"></label>
+        </div>
+        <label>Other notes<textarea name="notes" rows="4" maxlength="1200"></textarea></label>
+        <button class="contact-btn" type="submit">Submit</button>
+        <p id="pet-form-status" class="pet-form-hint" role="status"></p>
+      </form>
+    </dialog>
+  </main>
+  <footer><span>© 2026 Lisa Liu</span><span>UC Berkeley</span></footer>
+</div>
+<script src="../mode-toggle.js"></script>
+<script src="adopt.js"></script>
+</body>
+</html>

@@ -161,7 +161,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.78rem;display:flex;just
     min-width: 0;
 }
 
-#leetcode-activity {
+#personal-updates {
     border-left: 1px solid var(--line);
     padding-left: 24px;
 }
@@ -301,4 +301,12 @@ opacity: 1;
   .animal-grid {
     grid-template-columns: 1fr;
   }
+}
+
+#personal-updates li::marker {
+  color: #bd9ae5;
+}
+
+[data-theme="light"] #personal-updates li::marker {
+  color: #7955a1;
 }
