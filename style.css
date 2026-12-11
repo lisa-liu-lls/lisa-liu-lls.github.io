@@ -310,3 +310,104 @@ opacity: 1;
 [data-theme="light"] #personal-updates li::marker {
   color: #7955a1;
 }
+:root:not([data-theme="light"]) {
+  --bg: #171827;
+  --ink: #f2edf8;
+  --soft: #242439;
+  --muted: #bbb5cc;
+  --line: #48445e;
+  --blue: #beb5fa;
+  --tag-bg: #302b46;
+  --tag-text: #ded2f5;
+}
+
+.fox-laser-eye { display: none; }
+
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"] {
+  --fox-eye-core: #faffcf;
+  --fox-eye-color: #d9eaa0;
+  --fox-beam-glow: #c9ff67;
+}
+
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"] .fox-laser-eye {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  left: 82.8%;
+  top: 47.7%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fox-eye-core);
+  box-shadow: 0 0 4px 1px var(--fox-eye-color), 0 0 9px 2px #a7f54190;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+:root:not([data-theme="light"]) .fox-laser-eye::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(58px, 8vw, 102px);
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--fox-eye-core), var(--fox-eye-color) 58%, transparent);
+  filter: drop-shadow(0 0 3px var(--fox-beam-glow));
+  transform-origin: 0 50%;
+  transform: translateY(-50%) rotate(0deg);
+}
+
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"]:not([data-frame="sit"]) .fox-laser-eye:last-child {
+  display: none;
+}
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"].mirror:not([data-frame="sit"]) .fox-laser-eye { left: 17.2%; }
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"].mirror:not([data-frame="sit"]) .fox-laser-eye::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"][data-frame="sit"] .fox-laser-eye {
+  left: 35.7%;
+  top: 46.7%;
+}
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"][data-frame="sit"] .fox-laser-eye::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"][data-frame="sit"] .fox-laser-eye:last-child { left: 60.7%; }
+:root:not([data-theme="light"]) .animal-sprite[data-kind="fox"][data-frame="sit"] .fox-laser-eye:last-child::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+.animal-sprite.is-asleep { pointer-events: none; }
+.animal-sprite.is-asleep img { visibility: hidden; }
+.animal-sprite.is-asleep::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url("assets/night-pets.png") left center / 200% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.animal-sprite.is-asleep[data-kind="macaw"]::before { background-position: right center; }
+.animal-sprite.is-asleep::after {
+  content: "z z";
+  position: absolute;
+  top: 3px;
+  right: -3px;
+  color: #d4c7fa;
+  font: 700 11px/1 monospace;
+  letter-spacing: .12em;
+  animation: pet-doze 3s ease-in-out infinite alternate;
+}
+
+@keyframes pet-doze {
+  from { opacity: .55; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animal-sprite.is-asleep::after { animation: none; }
+}
+
+:root:not([data-theme="light"]) .contact-btn,
+:root:not([data-theme="light"]) .contact-btn:hover {
+  color: #201b36;
+}

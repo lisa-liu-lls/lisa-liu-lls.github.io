@@ -1,0 +1,104 @@
+:root:not([data-theme="light"]) {
+  --bg: #171827;
+  --ink: #f2edf8;
+  --soft: #242439;
+  --muted: #bbb5cc;
+  --line: #48445e;
+  --blue: #beb5fa;
+  --tag-bg: #302b46;
+  --tag-text: #ded2f5;
+}
+
+.night-stars {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  width: clamp(32px, calc((100vw - 920px) / 2), 170px);
+  height: 32svh;
+  pointer-events: none;
+}
+:root:not([data-theme="light"]) .night-stars { display: block; }
+.night-stars-left { left: 0; }
+.night-stars-right { right: 0; }
+.night-stars i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  opacity: var(--alpha, .9);
+  transform: translateX(-50%) rotate(var(--rotation));
+  background: url("assets/crayon-stars.png") left center / 200% 100% no-repeat;
+}
+.night-stars i:nth-child(even) { background-position: right center; }
+
+.night-stars i.star-dust {
+  background: #f4deae;
+  border-radius: 30%;
+  box-shadow: 0 0 3px #f5daab48;
+}
+.night-stars i.star-dust:nth-child(3n) { background: #d5c8ff; }
+.night-stars i.star-dust:nth-child(5n) { border-radius: 0; }
+.night-stars-horizon {
+  left: clamp(30px, 9vw, 155px);
+  right: clamp(30px, 9vw, 155px);
+  width: auto;
+  height: 11px;
+  top: 1px;
+}
+@media (max-width: 680px) {
+  .night-stars i { width: min(var(--size), 17px); }
+  .night-stars:not(.night-stars-horizon) i:nth-child(n+3):not(.star-dust),
+  .night-stars:not(.night-stars-horizon) .star-dust:nth-child(2n) { display: none; }
+}
+
+:root.winter-eyes:not([data-theme="light"]) .animal-sprite[data-kind="fox"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 82.8% 47.7%, #f9ffce 0 1.85%, #d9eaa0 2.4%, #b9e36c 3%, transparent 4.2%);
+  filter: drop-shadow(0 0 1.5px #d3ef73a0);
+}
+:root.winter-eyes:not([data-theme="light"]) .animal-sprite[data-kind="fox"][data-frame="sit"]::after {
+  background:
+    radial-gradient(circle at 35.7% 46.7%, #f9ffce 0 1.85%, #d9eaa0 2.4%, #b9e36c 3%, transparent 4.2%),
+    radial-gradient(circle at 60.7% 46.7%, #f9ffce 0 1.85%, #d9eaa0 2.4%, #b9e36c 3%, transparent 4.2%);
+}
+:root.winter-eyes:not([data-theme="light"]) .animal-sprite[data-kind="fox"].mirror::after { transform: scaleX(-1); }
+
+.animal-sprite.is-asleep { pointer-events: none; }
+.animal-sprite.is-asleep img { visibility: hidden; }
+.animal-sprite.is-asleep::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url("assets/night-pets.png") left center / 200% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.animal-sprite.is-asleep[data-kind="macaw"]::before { background-position: right center; }
+.animal-sprite.is-asleep::after {
+  content: "z z";
+  position: absolute;
+  top: 3px;
+  right: -3px;
+  color: #d4c7fa;
+  font: 700 11px/1 monospace;
+  letter-spacing: .12em;
+  animation: pet-doze 3s ease-in-out infinite alternate;
+}
+
+@keyframes pet-doze {
+  from { opacity: .55; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animal-sprite.is-asleep::after { animation: none; }
+}
+
+:root:not([data-theme="light"]) .contact-btn,
+:root:not([data-theme="light"]) .contact-btn:hover {
+  color: #201b36;
+}

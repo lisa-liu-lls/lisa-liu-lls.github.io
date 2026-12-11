@@ -36,9 +36,17 @@
   animals.forEach(a => {
     a.el = document.createElement('div');
     a.el.className = 'animal-sprite';
+    a.el.dataset.kind = a.kind;
     a.img = document.createElement('img');
     a.img.alt = '';
     a.el.appendChild(a.img);
+    if (a.kind === 'fox') {
+      for (let i = 0; i < 2; i++) {
+        const eye = document.createElement('span');
+        eye.className = 'fox-laser-eye';
+        a.el.appendChild(eye);
+      }
+    }
     world.appendChild(a.el);
     a.el.addEventListener('click', () => {
       a.rest = 0;
@@ -53,6 +61,7 @@
   function showSprite(a, name) {
     if (a.current === name) return;
     a.current = name;
+    a.el.dataset.frame = name;
     const file = `${a.kind}-${name}.png`;
     if (!cache.has(file)) cache.set(file, assetBase + file);
     a.img.src = cache.get(file);
@@ -76,6 +85,35 @@
     return surface;
   }
 
+  let night = false;
+  const roost = world.querySelector('.animal-branch.two');
+
+  function settleSleepers() {
+    if (!night) return;
+    const branch = roost.getBoundingClientRect();
+    for (const animal of animals) {
+      if (animal.kind === 'fox') continue;
+      animal.x = animal.kind === 'dog' ? (mobile() ? 56 : 74) : branch.left + (branch.width - size()) / 2;
+      animal.y = animal.kind === 'dog' ? innerHeight - size() - 8 : branch.top - size() + 29;
+      animal.vx = 0;
+      animal.vy = 0;
+      animal.el.style.transform = `translate3d(${animal.x}px,${animal.y}px,0)`;
+    }
+  }
+
+  function syncNight() {
+    night = document.documentElement.dataset.theme !== 'light';
+    for (const animal of animals) {
+      animal.el.classList.toggle('is-asleep', night && animal.kind !== 'fox');
+    }
+    settleSleepers();
+  }
+
+  new MutationObserver(syncNight).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme']
+  });
+  addEventListener('resize', settleSleepers);
+
   function tick(now) {
     const dt = Math.min((now - previous) / 16.667, 2); previous = now;
     if (shown && !reduced) {
@@ -83,6 +121,7 @@
       const frame = Math.floor(elapsed / 11);
       const rects = platforms();
       for (const a of animals) {
+        if (night && a.kind !== 'fox') continue;
         if (a.kind === 'macaw') {
           if (a.rest > 0) {
             a.rest -= dt; a.vx = 0; a.vy = 0; a.state = 'perch';
@@ -143,6 +182,7 @@
   
   function setShown(value) {
     shown = value; world.style.display = value ? '' : 'none';
+    if (value) settleSleepers();
     toggle.title = value ? 'Hide animals' : 'Show animals';
     toggle.setAttribute('aria-label', toggle.title);
     try { localStorage.setItem('animal-world-hidden', String(!value)); } catch (_) {}
@@ -152,6 +192,7 @@
   try { hidden = localStorage.getItem('animal-world-hidden') === 'true'; } catch (_) {}
   toggle.addEventListener('click', () => setShown(!shown));
   setShown(!hidden);
+  syncNight();
   
   requestAnimationFrame(tick);
 })();
